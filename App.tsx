@@ -57,7 +57,7 @@ const initialCampaigns: Campaign[] = [
 ];
 
 const App: React.FC = () => {
-  const { user } = useAuth();
+  const { user, login } = useAuth();
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   
   // Centralized state
@@ -112,6 +112,21 @@ const App: React.FC = () => {
     };
     
     setMessages(prev => [...prev, newMessage]);
+  };
+
+  const handleRegisterUser = (newCitizenData: Omit<User, 'id' | 'role' | 'ecoPoints' | 'rank'>) => {
+    const newUser: User = {
+      id: `CIT-${Date.now()}`,
+      ...newCitizenData,
+      role: 'citizen',
+      ecoPoints: 0,
+      rank: citizens.length + 1,
+      avatarUrl: `https://i.pravatar.cc/48?u=${newCitizenData.email}`,
+    };
+    setUsers(prev => [...prev, newUser]);
+    setCitizens(prev => [...prev, newUser]);
+    login(newUser);
+    setIsAuthModalOpen(false);
   };
 
 
@@ -188,7 +203,14 @@ const App: React.FC = () => {
         )}
       </main>
       <Footer />
-      {isAuthModalOpen && !user && <AuthModal onClose={() => setIsAuthModalOpen(false)} />}
+      {isAuthModalOpen && !user && (
+        <AuthModal 
+          onClose={() => setIsAuthModalOpen(false)} 
+          users={users}
+          zones={zones}
+          onRegister={handleRegisterUser}
+        />
+      )}
     </div>
   );
 };

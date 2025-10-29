@@ -28,19 +28,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ onLoginClick }) => {
-  const { user, login, logout } = useAuth();
-
-  const handleRoleLogin = (role: User['role']) => {
-      let mockUser: User;
-      if (role === 'agent') {
-          mockUser = { id: 'USR-AG-102', name: 'Moussa Diop', email: 'moussa.diop@agent.com', role: 'agent', agentId: 'AG-102', zone: 'Médina', avatarUrl: 'https://i.pravatar.cc/48?u=moussa' };
-      } else if (role === 'manager') {
-          mockUser = { id: 'USR-MAN-001', name: 'Aïssatou Ba', email: 'aissatou.ba@manager.com', role: 'manager', avatarUrl: 'https://i.pravatar.cc/48?u=aissatou' };
-      } else {
-          mockUser = { id: 'CIT-001', name: 'Amadou Sow', email: 'amadou.sow@example.com', role: 'citizen', ecoPoints: 1250, rank: 42, avatarUrl: 'https://i.pravatar.cc/48?u=amadou', zone: 'Médina' };
-      }
-      login(mockUser);
-  }
+  const { user, logout } = useAuth();
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-10">
@@ -66,19 +54,14 @@ const Header: React.FC<HeaderProps> = ({ onLoginClick }) => {
                     </button>
                 </>
             ) : (
-                <div className="flex items-center space-x-2">
-                    <span className="text-sm font-semibold text-gray-600 hidden md:block">Se connecter en tant que:</span>
-                    <button onClick={() => handleRoleLogin('citizen')} className="px-3 py-1.5 text-sm font-semibold text-green-700 bg-green-100 rounded-full hover:bg-green-200">Citoyen</button>
-                    <button onClick={() => handleRoleLogin('agent')} className="px-3 py-1.5 text-sm font-semibold text-blue-700 bg-blue-100 rounded-full hover:bg-blue-200">Agent</button>
-                    <button onClick={() => handleRoleLogin('manager')} className="px-3 py-1.5 text-sm font-semibold text-purple-700 bg-purple-100 rounded-full hover:bg-purple-200">Manager</button>
-                    <button 
-                        onClick={onLoginClick}
-                        className="p-2 rounded-full text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
-                        title="S'authentifier (modal)"
-                    >
-                      <UserIcon className="h-7 w-7" />
-                    </button>
-                </div>
+              <button 
+                onClick={onLoginClick}
+                className="flex items-center space-x-2 px-4 py-2 text-sm font-semibold text-green-700 bg-green-100 rounded-full hover:bg-green-200 transition-colors"
+                title="S'authentifier / S'inscrire"
+              >
+                <UserIcon className="h-5 w-5" />
+                <span>Connexion / Inscription</span>
+            </button>
             )}
           </div>
         </div>

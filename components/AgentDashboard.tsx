@@ -68,9 +68,15 @@ const AgentDashboard: React.FC<AgentDashboardProps> = ({ agentTasks, setTasks, u
   };
   
   const handleNotificationClick = (notificationId: string) => {
-    setNotifications(prev => 
-        prev.map(n => n.id === notificationId ? { ...n, read: true } : n)
-    );
+    const notification = notifications.find(n => n.id === notificationId);
+    if (notification && !notification.read) {
+        setNotifications(prev => 
+            prev.map(n => n.id === notificationId ? { ...n, read: true } : n)
+        );
+        alert(`Notification marquée comme lue :\n"${notification.message}"`);
+    } else if (notification) {
+        alert(`Aperçu de la notification :\n"${notification.message}"`);
+    }
   };
 
   const activeTasks = agentTasks.filter(t => t.status !== 'terminé');
